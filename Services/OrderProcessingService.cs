@@ -49,13 +49,14 @@ public partial class OrderProcessingService(
         // 3. Générer la licence .NET Reactor
         byte[] licenseKey = licenseService.GenerateLicense(hardwareId);
 
-        // 4. Envoyer l'email au client
-        await emailService.SendLicenseAsync(orderDetails.Email, orderDetails.FullName, licenseKey);
-
+        // 4. Enregistrer la licence complète avant l'envoi de l'email
         var entity = await licenseStorageService.GetEntityAsync(hardwareId);
         entity.LicenseType = nameof(LicenseType.Full);
         entity.LicenseBase64 = Convert.ToBase64String(licenseKey);
         await licenseStorageService.UpdateEntityAsync(entity);
+
+        // 5. Envoyer l'email au client
+        await emailService.SendLicenseAsync(orderDetails.Email, orderDetails.FullName, licenseKey);
 
         LogLicenseSent(orderDetails.Email);
     }
