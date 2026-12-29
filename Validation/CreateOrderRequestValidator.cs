@@ -1,4 +1,5 @@
 using Keyspeech.FunctionApp.Models;
+using KeySpeech.FunctionApp.Validation;
 
 namespace Keyspeech.FunctionApp.Validation;
 
@@ -18,9 +19,9 @@ public class CreateOrderRequestValidator : IValidator<CreateOrderRequest>
         {
             errors.Add("HardwareId is required");
         }
-        else if (instance.HardwareId.Length < 10)
+        else if (!TrialRequestValidator.HwidPattern().IsMatch(instance.HardwareId.Trim()))
         {
-            errors.Add("HardwareId must be at least 10 characters");
+            errors.Add("HardwareId must be a valid HWID");
         }
 
         return errors.Count == 0 

@@ -33,6 +33,6 @@ public class LicenseConfiguration
     private static bool GetBoolEnv(string key, bool defaultValue)
     {
         var value = Environment.GetEnvironmentVariable(key);
-        return value == null ? defaultValue : bool.Parse(value);
+        return value == null ? defaultValue : bool.TryParse(value, out var result) ? result : defaultValue;
     }
 }

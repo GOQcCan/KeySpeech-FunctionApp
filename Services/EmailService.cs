@@ -23,15 +23,13 @@ public class EmailService(EmailConfiguration config) : IEmailService
         StringBuilder body = new();
 
         body.Append($"Dear {fullName},<BR /><BR />");
+        body.Append("Thank you to buy KeySpeech License.<br /><br />This is your Full license file. Please move the license file in the same location of keyspeech.exe<br /><br />");
+        body.Append("Best regards,<br /><br />KeySpeech Support");
 
         using MemoryStream ms = new(licenseKey);
         Attachment data = new(ms, "keyspeech.license");
         msg.Attachments.Add(data);
         msg.Subject = config.SubjectTemplate;
-        body.Append("Thank you to buy KeySpeech License.<br /><br />This is your Full license file. Please move the license file in the same location of keyspeech.exe<br /><br />");
-
-        body.Append("Best regards,<br /><br />KeySpeech Support");
-
         msg.From = new MailAddress(config.SenderAddress);
         msg.Bcc.Add(config.SenderAddress);
         msg.To.Add(email);
