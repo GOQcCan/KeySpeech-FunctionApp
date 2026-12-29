@@ -1,4 +1,5 @@
 ﻿using Keyspeech.FunctionApp.Configuration;
+using KeySpeech.FunctionApp.Models;
 using Microsoft.Extensions.Logging;
 
 namespace Keyspeech.FunctionApp.Services;
@@ -22,6 +23,27 @@ public partial class LicenseService(ILogger<LicenseService> logger, LicenseConfi
         licensegen.HardwareID = hardwareID;
         licensegen.Individual_Licensing_Behaviour = config.IndividualLicensingBehaviour;
         licensegen.AddAdditonalLicenseInformation("LicenseType", config.LicenseType);
+
+        return licensegen.CreateLicenseFile();
+    }
+
+    public byte[] GenerateTrialLicense(string hardwareID)
+    {
+        LogGeneratingLicense(hardwareID);
+
+        LicenseGenerator licensegen = new();
+        licensegen.LoadMasterKeyFromString(config.MasterKey);
+        licensegen.HardwareID_Board = config.HardwareIdBoard;
+        licensegen.HardwareID_HDD = config.HardwareIdHdd;
+        licensegen.HardwareID_MAC = config.HardwareIdMac;
+        licensegen.HardwareID_CPU = config.HardwareIdCpu;
+        licensegen.Hardware_Enabled = config.HardwareEnabled;
+        licensegen.HardwareID = hardwareID;
+        licensegen.Evaluation_Enabled = true;
+        licensegen.Evaluation_Type = EvaluationType.Trial_Days;
+        licensegen.Evaluation_Time = config.EvaluationTime;
+        licensegen.Individual_Licensing_Behaviour = config.IndividualLicensingBehaviour;
+        licensegen.AddAdditonalLicenseInformation("LicenseType", nameof(LicenseType.Trial));
 
         return licensegen.CreateLicenseFile();
     }

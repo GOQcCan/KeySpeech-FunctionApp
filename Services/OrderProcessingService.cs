@@ -1,3 +1,4 @@
+using KeySpeech.FunctionApp.Models;
 using Microsoft.Extensions.Logging;
 
 namespace Keyspeech.FunctionApp.Services;
@@ -7,6 +8,7 @@ public partial class OrderProcessingService(
     IPayPalWebhookService webhookService,
     IPayPalOrderService orderService,
     ILicenseService licenseService,
+    ILicenseStorageService licenseStorageService,
     IEmailService emailService) : IOrderProcessingService
 {
     [LoggerMessage(Level = LogLevel.Warning, Message = "Capture {CaptureId} non confirmée par PayPal — licence non générée")]
@@ -49,6 +51,11 @@ public partial class OrderProcessingService(
 
         // 4. Envoyer l'email au client
         await emailService.SendLicenseAsync(orderDetails.Email, orderDetails.FullName, licenseKey);
+
+        var entity = await licenseStorageService.GetEntityAsync(hardwareId);
+        entity.LicenseType = nameof(LicenseType.Full);
+        entity.LicenseBase64 = Convert.ToBase64String(licenseKey);
+        await licenseStorageService.UpdateEntityAsync(entity);
 
         LogLicenseSent(orderDetails.Email);
     }

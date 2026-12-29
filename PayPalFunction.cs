@@ -112,7 +112,8 @@ public partial class PayPalFunction(
 
     [Function("PayPalCapture")]
     public async Task<HttpResponseData> Capture(
-        [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "checkout/capture")] HttpRequestData req)
+        [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "checkout/capture")] 
+        HttpRequestData req)
     {
         string? orderId = req.Query["token"];
 
@@ -133,14 +134,14 @@ public partial class PayPalFunction(
 
             await response.WriteStringAsync(result.Status == "Completed" ? """
                 <html><body style="font-family:sans-serif;text-align:center;padding:50px">
-                    <h1>✅ Paiement réussi !</h1>
-                    <p>Votre licence KeySpeech est en cours d'activation.</p>
-                    <p>Vous pouvez fermer cette fenêtre.</p>
+                    <h1>✅ Payment successful!</h1>
+                    <p>Your KeySpeech license is being activated.</p>
+                    <p>You can close this window.</p>
                 </body></html>
                 """ : """
                 <html><body style="font-family:sans-serif;text-align:center;padding:50px">
-                    <h1>❌ Paiement échoué</h1>
-                    <p>Veuillez réessayer.</p>
+                    <h1>❌ Payment failed</h1>
+                    <p>Please try again.</p>
                 </body></html>
                 """);
 
