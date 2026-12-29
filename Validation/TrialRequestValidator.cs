@@ -4,13 +4,12 @@ using System.Text.RegularExpressions;
 
 namespace KeySpeech.FunctionApp.Validation
 {
-    public static partial class TrialRequestValidator
+    internal static partial class TrialRequestValidator
     {
-        // À ajuster au format exact des HWID produits par ta configuration Reactor.
-        [GeneratedRegex(@"^[A-Za-z0-9\-]{8,256}$")]
-        private static partial Regex HwidPattern();
+        [GeneratedRegex(@"^[0-9A-Fa-f]{4}(-[0-9A-Fa-f]{4}){4}\z")]
+        internal static partial Regex HwidPattern();
 
-        public static string? Validate(TrialRequest? r)
+        internal static string? Validate(TrialRequest? r)
         {
             if (r is null) return "Corps de requête manquant.";
             if (string.IsNullOrWhiteSpace(r.HardwareId) || !HwidPattern().IsMatch(r.HardwareId.Trim()))
