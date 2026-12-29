@@ -19,7 +19,7 @@ public class CreateOrderRequestValidator : IValidator<CreateOrderRequest>
         {
             errors.Add("HardwareId is required");
         }
-        else if (!TrialRequestValidator.HwidPattern().IsMatch(instance.HardwareId))
+        else if (!TrialRequestValidator.HwidPattern().IsMatch(instance.HardwareId.Trim()))
         {
             errors.Add("HardwareId must be a valid HWID");
         }
