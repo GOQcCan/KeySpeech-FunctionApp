@@ -109,22 +109,22 @@ My goal is to strike a balance between transparency and intellectual property pr
 ---
 
 ## Screenshots
-<img src="doc/about.png" style="width: 30%; height: auto; max-width: none;" alt="about">
+<img src="doc/about.png" style="width: 40%; height: auto; max-width: none;" alt="about">
 <BR/>
-<img src="doc/contextual_menu.png" style="width: 20%; height: auto; max-width: none;" alt="contextual_menu">
+<img src="doc/contextual_menu.png" style="width: 30%; height: auto; max-width: none;" alt="contextual_menu">
 <BR/>
-<img src="doc/settings_profiles.png" style="width: 40%; height: auto; max-width: none;" alt="settings_profiles">
+<img src="doc/settings_profiles.png" style="width: 50%; height: auto; max-width: none;" alt="settings_profiles">
 <BR/>
-<img src="doc/settings_accuracy.png" style="width: 40%; height: auto; max-width: none;" alt="settings_accuracy">
+<img src="doc/settings_accuracy.png" style="width: 50%; height: auto; max-width: none;" alt="settings_accuracy">
 <BR/>
-<img src="doc/settings_control.png" style="width: 40%; height: auto; max-width: none;" alt="settings_control">
+<img src="doc/settings_control.png" style="width: 50%; height: auto; max-width: none;" alt="settings_control">
 <BR/>
-<img src="doc/settings_control_editor.png" style="width: 40%; height: auto; max-width: none;" alt="settings_control_editor">
+<img src="doc/settings_control_editor.png" style="width: 50%; height: auto; max-width: none;" alt="settings_control_editor">
 <BR/>
-<img src="doc/sentences.png" style="width: 60%; height: auto; max-width: none;" alt="sentences">
+<img src="doc/sentences.png" style="width: 70%; height: auto; max-width: none;" alt="sentences">
 <BR/>
-<img src="doc/sentence_editor.png" style="width: 50%; height: auto; max-width: none;" alt="sentence_editor">
+<img src="doc/sentence_editor.png" style="width: 60%; height: auto; max-width: none;" alt="sentence_editor">
 <BR/>
-<img src="doc/synonyms.png" style="width: 30%; height: auto; max-width: none;" alt="synonyms">
+<img src="doc/synonyms.png" style="width: 40%; height: auto; max-width: none;" alt="synonyms">
 <BR/>
-<img src="doc/printer.png" style="width: 60%; height: auto; max-width: none;" alt="printer">
+<img src="doc/printer.png" style="width: 70%; height: auto; max-width: none;" alt="printer">
