@@ -109,11 +109,22 @@ My goal is to strike a balance between transparency and intellectual property pr
 ---
 
 ## Screenshots
-![](doc/settings_sentence_files.png)
-![](doc/settings_accuracy.png)
-![](doc/settings_control.png)
-![](doc/settings_control_editor.png)
-![](doc/sentence_list.png)
-![](doc/sentence_editor.png)
-![](doc/synonyms.png)
-![](doc/printer.png)
+<img src="doc/about.png" style="width: 30%; height: auto; max-width: none;" alt="about">
+<BR/>
+<img src="doc/contextual_menu.png" style="width: 20%; height: auto; max-width: none;" alt="contextual_menu">
+<BR/>
+<img src="doc/settings_profiles.png" style="width: 40%; height: auto; max-width: none;" alt="settings_profiles">
+<BR/>
+<img src="doc/settings_accuracy.png" style="width: 40%; height: auto; max-width: none;" alt="settings_accuracy">
+<BR/>
+<img src="doc/settings_control.png" style="width: 40%; height: auto; max-width: none;" alt="settings_control">
+<BR/>
+<img src="doc/settings_control_editor.png" style="width: 40%; height: auto; max-width: none;" alt="settings_control_editor">
+<BR/>
+<img src="doc/sentences.png" style="width: 60%; height: auto; max-width: none;" alt="sentences">
+<BR/>
+<img src="doc/sentence_editor.png" style="width: 50%; height: auto; max-width: none;" alt="sentence_editor">
+<BR/>
+<img src="doc/synonyms.png" style="width: 30%; height: auto; max-width: none;" alt="synonyms">
+<BR/>
+<img src="doc/printer.png" style="width: 60%; height: auto; max-width: none;" alt="printer">
