@@ -102,6 +102,12 @@ My goal is to strike a balance between transparency and intellectual property pr
 
 ---
 
+## Install KeySpeech
+
+[![Download KeySpeech](https://img.shields.io/badge/Download-KeySpeech-2563eb?style=for-the-badge&logo=windows)](https://github.com/GOQcCan/KeySpeech-releases/releases/latest/download/KeySpeech.exe)
+
+---
+
 ## Screenshots
 ![](doc/settings_sentence_files.png)
 ![](doc/settings_accuracy.png)
