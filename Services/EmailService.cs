@@ -22,8 +22,8 @@ public class EmailService(EmailConfiguration config) : IEmailService
         };
         StringBuilder body = new();
 
-        body.Append($"Dear {fullName},<BR /><BR />");
-        body.Append("Thank you to buy KeySpeech License.<br /><br />This is your Full license file. Please move the license file in the same location of keyspeech.exe<br /><br />");
+        body.Append($"Dear {fullName},<br /><br />");
+        body.Append("Thank you for purchasing KeySpeech!<br /><br />Your Full license file is attached to this email. To activate it:<br /><ol><li>Close KeySpeech completely.</li><li>Save the attached file. Its name must be exactly <b>keyspeech.license</b>.</li><li>Copy it to the folder that contains <b>KeySpeech.exe</b>(by default: <b>C:\\Program Files\\KeySpeech</b>).</li><li>If Windows asks, choose to replace the existing file and click <b>Continue</b> to grant administrator permission.</li><li>Start KeySpeech again.</li></ol>This license works only on the computer used for the purchase. Please keep this email in case you need to reinstall KeySpeech.");
         body.Append("Best regards,<br /><br />KeySpeech Support");
 
         using MemoryStream ms = new(licenseKey);
